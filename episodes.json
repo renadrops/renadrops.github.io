@@ -1,0 +1,141 @@
+[
+  {
+    "id": "ep002-ai-news-github-top10-en",
+    "kind": "longform",
+    "date": "2026-12-22",
+    "title": "Claude Opus 5.6, OpenAI Skydive & 10 Insane Open-Source GitHub Repos Trending Today (Dec 22)",
+    "youtube": "https://www.youtube.com/watch?v=2nAmAFZbuN4",
+    "instagram": null,
+    "thumb": "assets/ep002-ai-news-github-top10-en-thumb.png",
+    "news": [
+      {
+        "title": "Claude Opus 5.6 & Sonnet 5.6",
+        "org": "Anthropic",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "summary": "Solves blind jigsaw puzzles via computer-use 5/5 times in 13-17 min; 57.6% on FrontierCode 2.0 Main; same $4/$20 pricing; Sonnet 5.6 default on Free."
+      },
+      {
+        "title": "OpenAI Skydive",
+        "org": "OpenAI",
+        "url": "https://openai.com",
+        "summary": "Real-time voice and live-video desktop computer-use agent integrated into the ChatGPT desktop app."
+      }
+    ],
+    "repos": [
+      {
+        "rank": "01",
+        "name": "VoiceStudio",
+        "repo": "debpalash/VoiceStudio",
+        "url": "https://github.com/debpalash/VoiceStudio",
+        "stars": "133.7K",
+        "lang": "Python",
+        "license": "AGPL-3.0"
+      },
+      {
+        "rank": "02",
+        "name": "Google GNM",
+        "repo": "google/GNM",
+        "url": "https://github.com/google/GNM",
+        "stars": "7.4K",
+        "lang": "Python",
+        "license": "Apache-2.0"
+      },
+      {
+        "rank": "03",
+        "name": "Cinetic v3",
+        "repo": "Leonxlnx/cinetic",
+        "url": "https://github.com/Leonxlnx/cinetic",
+        "stars": "9.6K",
+        "lang": "TypeScript",
+        "license": "MIT"
+      },
+      {
+        "rank": "04",
+        "name": "Horizon",
+        "repo": "horizon-rust/horizon",
+        "url": "https://github.com/horizon-rust/horizon",
+        "stars": "15.6K",
+        "lang": "Rust",
+        "license": "Custom"
+      },
+      {
+        "rank": "05",
+        "name": "Rune",
+        "repo": "anomalyco/rune",
+        "url": "https://github.com/anomalyco/rune",
+        "stars": "13.8K",
+        "lang": "Rust",
+        "license": "MIT"
+      },
+      {
+        "rank": "06",
+        "name": "jcode",
+        "repo": "1jehuang/jcode",
+        "url": "https://github.com/1jehuang/jcode",
+        "stars": "23.6K",
+        "lang": "Rust",
+        "license": "MIT"
+      },
+      {
+        "rank": "07",
+        "name": "Argus",
+        "repo": "Ray-lea/Argus",
+        "url": "https://github.com/Ray-lea/Argus",
+        "stars": "31.9K",
+        "lang": "Rust",
+        "license": "AGPL-3.0"
+      },
+      {
+        "rank": "08",
+        "name": "Anarlog",
+        "repo": "fastrepl/anarlog",
+        "url": "https://github.com/fastrepl/anarlog",
+        "stars": "12.8K",
+        "lang": "Rust",
+        "license": "MIT"
+      },
+      {
+        "rank": "09",
+        "name": "OpenHack",
+        "repo": "openhackai/OpenHack",
+        "url": "https://github.com/openhackai/OpenHack",
+        "stars": "4.5K",
+        "lang": "TypeScript",
+        "license": "AGPL-3.0"
+      },
+      {
+        "rank": "10",
+        "name": "TECHO5",
+        "repo": "HuskerMinion/techo5",
+        "url": "https://github.com/HuskerMinion/techo5",
+        "stars": "1.9K",
+        "lang": "Go",
+        "license": "MIT"
+      }
+    ]
+  },
+  {
+    "id": "ep001-opus-56-and-skydive",
+    "kind": "short",
+    "date": "2026-12-22",
+    "title": "Claude Opus 5.6 & OpenAI Skydive — Two Big AI Desktop Drops",
+    "youtube": "https://youtube.com/shorts/6E0Pok6nnEM",
+    "instagram": "https://www.instagram.com/rena_drops/reel/DhP9450oB7W/",
+    "thumb": null,
+    "news": [
+      {
+        "title": "Claude Opus 5.6 & Sonnet 5.6",
+        "org": "Anthropic",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "summary": ""
+      },
+      {
+        "title": "OpenAI Skydive",
+        "org": "OpenAI",
+        "url": "https://openai.com/index/meet-skydive/",
+        "summary": ""
+      }
+    ],
+    "repos": []
+  }
+]

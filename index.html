@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rena Drops — Links &amp; Repository Archive</title>
+  <meta name="description" content="Official demos, breaking AI releases, and verified GitHub open-source links featured on Rena Drops.">
+  <link rel="icon" type="image/png" href="assets/rena.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --muted: #526074;
+      --accent: #0b7a75;
+      --accent-soft: #e6f6f4;
+      --pin: #e8622c;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 24px 88px;
+      display: grid;
+      grid-template-columns: 276px minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 32px;
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.10);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .pin-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--pin);
+      display: inline-block;
+      transform: translateY(-1px);
+    }
+
+    .handle {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .bio {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .channel-links {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .channel-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .channel-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .channel-btn .sub {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .channel-btn.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .channel-btn.primary .sub {
+      color: #cbd5e1;
+    }
+
+    .channel-btn.primary:hover {
+      background: #1e293b;
+      border-color: #1e293b;
+    }
+
+    .side-section {
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .side-title {
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .episode-nav {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 4px;
+    }
+
+    .episode-nav a {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 8px;
+      transition: background-color 120ms ease;
+    }
+
+    .episode-nav a:hover {
+      background: var(--subtle);
+    }
+
+    .nav-date {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav-title {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .main {
+      min-width: 0;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .search-wrap {
+      flex: 1 1 240px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .search-input::placeholder {
+      color: #7c8aa0;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-chip {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .filter-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .episode {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .episode-head {
+      margin-bottom: 20px;
+    }
+
+    .episode-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .format-pill {
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: var(--subtle);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .episode-title {
+      margin: 0 0 14px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      max-width: 48ch;
+      text-wrap: balance;
+    }
+
+    .watch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .watch-link {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      color: var(--ink);
+      transition: border-color 120ms ease, background-color 120ms ease;
+    }
+
+    .watch-link:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .thumb-frame {
+      display: block;
+      margin-bottom: 24px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0f172a;
+    }
+
+    .thumb-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .group {
+      margin-top: 22px;
+    }
+
+    .group-heading {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .item-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .item-row {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .item-row.hidden {
+      display: none;
+    }
+
+    .row-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 10px;
+      margin: 0 -10px;
+      border-radius: 8px;
+      transition: background-color 120ms ease;
+    }
+
+    .row-link:hover {
+      background: var(--subtle);
+    }
+
+    .row-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .item-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .row-link:hover .item-title {
+      color: var(--accent);
+    }
+
+    .repo-slug {
+      font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+      font-size: 12.5px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .item-note {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    .row-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .org-pill, .lang-tag, .lic-tag, .star-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .org-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .lang-tag {
+      background: var(--subtle);
+      color: var(--ink);
+    }
+
+    .lic-tag {
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .star-tag {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      min-width: 78px;
+      text-align: right;
+    }
+
+    .empty-state {
+      display: none;
+      padding: 36px 24px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .footer {
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 840px) {
+      .shell {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 20px 16px 56px;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .side-section {
+        display: none;
+      }
+
+      .channel-links {
+        grid-template-columns: 1fr 1fr;
+        margin-bottom: 4px;
+      }
+
+      .channel-btn {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+
+      .episode {
+        padding: 20px 18px;
+      }
+
+      .episode-title {
+        font-size: 20px;
+      }
+
+      .row-link {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .row-meta {
+        flex-wrap: wrap;
+      }
+
+      .star-tag {
+        min-width: 0;
+        text-align: left;
+        padding-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="identity">
+        <img class="avatar" src="assets/rena.png" alt="Rena Drops" width="64" height="64">
+        <div>
+          <h1 class="brand-name">Rena Drops <span class="pin-dot" aria-hidden="true"></span></h1>
+          <p class="handle">@renadrops</p>
+        </div>
+      </div>
+
+      <p class="bio">Fresh AI releases and open-source GitHub picks, shown through real demos. Every source and repository link from each video lives here.</p>
+
+      <nav class="channel-links" aria-label="Channels">
+        <a class="channel-btn primary" href="https://www.youtube.com/@renadrops" target="_blank" rel="noopener">
+          <span>YouTube</span>
+          <span class="sub">@renadrops</span>
+        </a>
+        <a class="channel-btn" href="https://www.instagram.com/rena_drops/" target="_blank" rel="noopener">
+          <span>Instagram</span>
+          <span class="sub">@rena_drops</span>
+        </a>
+      </nav>
+
+      <div class="side-section">
+        <h2 class="side-title">Episodes</h2>
+        <ul class="episode-nav">
+  <li>
+    <a href="#ep002-ai-news-github-top10-en">
+      <span class="nav-date">Dec 22, 2026</span>
+      <span class="nav-title">Opus 5.6 &amp; GitHub Top 10</span>
+    </a>
+  </li>
+  <li>
+    <a href="#ep001-opus-56-and-skydive">
+      <span class="nav-date">Dec 22, 2026</span>
+      <span class="nav-title">Opus 5.6 &amp; Skydive Short</span>
+    </a>
+  </li></ul>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <input id="search" class="search-input" type="search" placeholder="Filter repos, tools, or licenses..." aria-label="Filter repositories and links">
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter by language">
+  <button type="button" class="filter-chip active" data-filter="all">All</button>
+  <button type="button" class="filter-chip" data-filter="python">Python</button>
+  <button type="button" class="filter-chip" data-filter="typescript">TypeScript</button>
+  <button type="button" class="filter-chip" data-filter="rust">Rust</button>
+  <button type="button" class="filter-chip" data-filter="go">Go</button></div>
+      </div>
+
+      <div id="episodes">
+    <article class="episode" id="ep002-ai-news-github-top10-en">
+      <header class="episode-head">
+        <div class="episode-meta-line">
+          <time datetime="2026-12-22">Dec 22, 2026</time>
+          <span class="format-pill">Full video</span>
+        </div>
+        <h2 class="episode-title">Claude Opus 5.6, OpenAI Skydive &amp; 10 Insane Open-Source GitHub Repos Trending Today (Dec 22)</h2>
+        <div class="watch-bar"><a class="watch-link yt" href="https://www.youtube.com/watch?v=2nAmAFZbuN4" target="_blank" rel="noopener">Watch on YouTube</a></div>
+      </header>
+      
+        <a class="thumb-frame" href="https://www.youtube.com/watch?v=2nAmAFZbuN4" target="_blank" rel="noopener">
+          <img src="assets/ep002-ai-news-github-top10-en-thumb.png" alt="Claude Opus 5.6, OpenAI Skydive &amp; 10 Insane Open-Source GitHub Repos Trending Today (Dec 22)" loading="eager" width="1280" height="720">
+        </a>
+      <div class="group">
+        <h3 class="group-heading">Official announcements</h3>
+        <ul class="item-list">
+          
+            <li class="item-row" data-search="claude opus 5.6 &amp; sonnet 5.6 anthropic solves blind jigsaw puzzles via computer-use 5/5 times in 13-17 min; 57.6% on frontiercode 2.0 main; same $4/$20 pricing; sonnet 5.6 default on free." data-lang="news">
+              <a class="row-link" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">
+                <div class="row-main">
+                  <span class="item-title">Claude Opus 5.6 &amp; Sonnet 5.6</span>
+                  <span class="item-note">Solves blind jigsaw puzzles via computer-use 5/5 times in 13-17 min; 57.6% on FrontierCode 2.0 Main; same $4/$20 pricing; Sonnet 5.6 default on Free.</span>
+                </div>
+                <div class="row-meta">
+                  <span class="org-pill">Anthropic</span>
+                </div>
+              </a>
+            </li>
+            <li class="item-row" data-search="openai skydive openai real-time voice and live-video desktop computer-use agent integrated into the chatgpt desktop app." data-lang="news">
+              <a class="row-link" href="https://openai.com" target="_blank" rel="noopener">
+                <div class="row-main">
+                  <span class="item-title">OpenAI Skydive</span>
+                  <span class="item-note">Real-time voice and live-video desktop computer-use agent integrated into the ChatGPT desktop app.</span>
+                </div>
+                <div class="row-meta">
+                  <span class="org-pill">OpenAI</span>
+                </div>
+              </a>
+            </li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3 class="group-heading">Open-source repositories</h3>
+        <ul class="item-list">
+          
+            <li class="item-row" data-search="voicestudio debpalash/voicestudio python agpl-3.0" data-lang="python">
+              <a class="row-link" href="https://github.com/debpalash/VoiceStudio" target="_blank" rel="noopener">
+                <div class="row-main">
+                  <span class="item-title">VoiceStudio</span>
+                  <code class="repo-slug">debpalash/VoiceStudio</code>
+                </div>
+                <div class="row-meta">
+                  <span class="lang-tag">Python</span>
+                  <span class="lic-tag">AGPL-3.0</span>
+                  <span class="star-tag">133.7K stars</span>
+                </div>
+              </a>
+            </li>
+            <li class="item-row" data-search="google gnm google/gnm python apache-2.0" data-lang="python">
+              <a class="row-link" href="https://github.com/google/GNM" target="_blank" rel="noopener">
+                <div class="row-main">
+                  <span class="item-title">Google GNM</span>
+                  <code class="repo-slug">google/GNM</code>
+                </div>
+                <div class="row-meta">
+                  <span class="lang-tag">Python</span>
+                  <span class="lic-tag">Apache-2.0</span>
+                  <span class="star-tag">7.4K stars</span>
+                </div>
+              </a>
+            </li>
+            <li class="item-row" data-search="cinetic v3 leonxlnx/cinetic typescript mit" data-lang="typescript">
+              <a class="row-link" href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener">
+                <div class="row-main">
+                  <span class="item-title">Cinetic v3</span>
+                  <code class="repo-slug">Leonxlnx/cinetic</code>
+                </div>
+                <div class="row-meta">
+                  <span class="lang-tag">TypeScript</span>
+                  <span class="lic-tag">MIT</span>
+                  <span class="star-tag">9.6K stars</span>
+                </div>
+              </a>
+            </li>
+            <li class="item-row" data-search="horizon horizon-rust/horizon rust custom" data-lang="rust">
+              <a class="row-link" href="https://github.com/horizon-rust/horizon" target="_blank" rel="noopener">
+                <div class="row-main">
+                  <span class="item-title">Horizon</span>
+                  <code class="repo-slug">horizon-rust/horizon</code>
+                </div>
+                <div class="row-meta">
+                  <span class="lang-tag">Rust</span>
+                  <span class="lic-tag">Custom</span>
+                  <span class="star-tag">15.6K stars</span>
+                </div>
+              </a>
+            </li>
+            <li class="item-row" data-search="rune anomalyco/rune rust mit" data-lang="rust">
+              <a class="row-link" href="https://github.com/anomalyco/rune" target="_blank" rel="noopener">
+                <div class="row-main">
+                  <span class="item-title">Rune</span>
+                  <code class="repo-slug">anomalyco/rune</code>
+                </div>
+                <div class="row-meta">
+                  <span class="lang-tag">Rust</span>
+                  <span class="lic-tag">MIT</span>
+                  <span class="star-tag">13.8K stars</span>
+                </div>
+              </a>
+            </li>
+            <li class="item-row" data-search="jcode 1jehuang/jcode rust mit" data-lang="rust">
+              <a class="row-link" href="https://github.com/1jehuang/jcode" target="_blank" rel="noopener">
+                <div class="row-main">
+                  <span class="item-title">jcode</span>
+                  <code class="repo-slug">1jehuang/jcode</code>
+                </div>
+                <div class="row-meta">
+                  <span class="lang-tag">Rust</span>
+                  <span class="lic-tag">MIT</span>
+                  <span class="star-tag">23.6K stars</span>
+                </div>
+              </a>
+            </li>
+            <li class="item-row" data-search="argus ray-lea/argus rust agpl-3.0" data-lang="rust">
+              <a class="row-link" href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener">
+                <div class="row-main">
+                  <span class="item-title">Argus</span>
+                  <code class="repo-slug">Ray-lea/Argus</code>
+                </div>
+                <div class="row-meta">
+                  <span class="lang-tag">Rust</span>
+                  <span class="lic-tag">AGPL-3.0</span>
+                  <span class="star-tag">31.9K stars</span>
+                </div>
+              </a>
+            </li>
+            <li class="item-row" data-search="anarlog fastrepl/anarlog rust mit" data-lang="rust">
+              <a class="row-link" href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener">
+                <div class="row-main">
+                  <span class="item-title">Anarlog</span>
+                  <code class="repo-slug">fastrepl/anarlog</code>
+                </div>
+                <div class="row-meta">
+                  <span class="lang-tag">Rust</span>
+                  <span class="lic-tag">MIT</span>
+                  <span class="star-tag">12.8K stars</span>
+                </div>
+              </a>
+            </li>
+            <li class="item-row" data-search="openhack openhackai/openhack typescript agpl-3.0" data-lang="typescript">
+              <a class="row-link" href="https://github.com/openhackai/OpenHack" target="_blank" rel="noopener">
+                <div class="row-main">
+                  <span class="item-title">OpenHack</span>
+                  <code class="repo-slug">openhackai/OpenHack</code>
+                </div>
+                <div class="row-meta">
+                  <span class="lang-tag">TypeScript</span>
+                  <span class="lic-tag">AGPL-3.0</span>
+                  <span class="star-tag">4.5K stars</span>
+                </div>
+              </a>
+            </li>
+            <li class="item-row" data-search="techo5 huskerminion/techo5 go mit" data-lang="go">
+              <a class="row-link" href="https://github.com/HuskerMinion/techo5" target="_blank" rel="noopener">
+                <div class="row-main">
+                  <span class="item-title">TECHO5</span>
+                  <code class="repo-slug">HuskerMinion/techo5</code>
+                </div>
+                <div class="row-meta">
+                  <span class="lang-tag">Go</span>
+                  <span class="lic-tag">MIT</span>
+                  <span class="star-tag">1.9K stars</span>
+                </div>
+              </a>
+            </li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="episode" id="ep001-opus-56-and-skydive">
+      <header class="episode-head">
+        <div class="episode-meta-line">
+          <time datetime="2026-12-22">Dec 22, 2026</time>
+          <span class="format-pill">Short</span>
+        </div>
+        <h2 class="episode-title">Claude Opus 5.6 &amp; OpenAI Skydive — Two Big AI Desktop Drops</h2>
+        <div class="watch-bar"><a class="watch-link yt" href="https://youtube.com/shorts/6E0Pok6nnEM" target="_blank" rel="noopener">Watch on YouTube</a><a class="watch-link ig" href="https://www.instagram.com/rena_drops/reel/DhP9450oB7W/" target="_blank" rel="noopener">Watch on Instagram</a></div>
+      </header>
+      
+      <div class="group">
+        <h3 class="group-heading">Official announcements</h3>
+        <ul class="item-list">
+          
+            <li class="item-row" data-search="claude opus 5.6 &amp; sonnet 5.6 anthropic " data-lang="news">
+              <a class="row-link" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">
+                <div class="row-main">
+                  <span class="item-title">Claude Opus 5.6 &amp; Sonnet 5.6</span>
+                  
+                </div>
+                <div class="row-meta">
+                  <span class="org-pill">Anthropic</span>
+                </div>
+              </a>
+            </li>
+            <li class="item-row" data-search="openai skydive openai " data-lang="news">
+              <a class="row-link" href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">
+                <div class="row-main">
+                  <span class="item-title">OpenAI Skydive</span>
+                  
+                </div>
+                <div class="row-meta">
+                  <span class="org-pill">OpenAI</span>
+                </div>
+              </a>
+            </li>
+        </ul>
+      </div>
+      
+    </article></div>
+      <div id="empty" class="empty-state">No links match that filter. Clear the search or pick All to see every featured release.</div>
+
+      <footer class="footer">
+        <span>Rena Drops link archive</span>
+        <span>Updated Dec 22, 2026</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const search = document.getElementById('search');
+    const chips = [...document.querySelectorAll('.filter-chip')];
+    const rows = [...document.querySelectorAll('.item-row')];
+    const episodes = [...document.querySelectorAll('.episode')];
+    const empty = document.getElementById('empty');
+    let activeLang = 'all';
+
+    function applyFilter() {
+      const q = search.value.trim().toLowerCase();
+      let shownTotal = 0;
+
+      rows.forEach((row) => {
+        const text = row.dataset.search || '';
+        const lang = row.dataset.lang || '';
+        const matchLang = activeLang === 'all' || lang === activeLang;
+        const matchText = !q || text.includes(q);
+        const visible = matchLang && matchText;
+        row.classList.toggle('hidden', !visible);
+        if (visible) shownTotal++;
+      });
+
+      episodes.forEach((ep) => {
+        const groups = [...ep.querySelectorAll('.group')];
+        let epVisible = 0;
+        groups.forEach((g) => {
+          const count = g.querySelectorAll('.item-row:not(.hidden)').length;
+          g.style.display = count ? '' : 'none';
+          epVisible += count;
+        });
+        ep.style.display = epVisible ? '' : 'none';
+      });
+
+      empty.classList.toggle('visible', shownTotal === 0);
+    }
+
+    search.addEventListener('input', applyFilter);
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeLang = chip.dataset.filter;
+        chips.forEach((c) => c.classList.toggle('active', c === chip));
+        applyFilter();
+      });
+    });
+  </script>
+</body>
+</html>
