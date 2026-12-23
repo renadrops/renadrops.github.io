@@ -1,5 +1,23 @@
 [
   {
+    "id": "ep002-nvidia-noca",
+    "kind": "short",
+    "date": "2026-12-23",
+    "title": "NVIDIA's Free Open-Source AI Controls 8 PCs at Once (NOCA)",
+    "youtube": "https://youtube.com/shorts/kTeuh4HDHgc",
+    "instagram": "https://www.instagram.com/rena_drops/reel/DhReRhNootI/",
+    "thumb": null,
+    "news": [
+      {
+        "title": "NVIDIA Open Computer Agent (NOCA)",
+        "org": "NVIDIA",
+        "url": "https://github.com/NVIDIA/NOCA",
+        "summary": ""
+      }
+    ],
+    "repos": []
+  },
+  {
     "id": "ep002-ai-news-github-top10-en",
     "kind": "longform",
     "date": "2026-12-22",
